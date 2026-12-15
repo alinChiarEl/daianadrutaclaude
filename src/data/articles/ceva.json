@@ -2,7 +2,7 @@
   "title_en": "ceva",
   "title_fr": "ceva",
   "order": 10,
-  "draft": true,
+  "draft": false,
   "summary_en": "asda",
   "summary_fr": "asd",
   "body_en": "asd",
