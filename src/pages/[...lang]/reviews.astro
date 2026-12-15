@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
-import { use } from '../../site.js';
+import { langPaths, use } from '../../site.js';
+export const getStaticPaths = langPaths;
 const lang = Astro.params.lang ?? 'en';
 const { t } = use(lang);
 const title = t('Reviews', 'Avis');

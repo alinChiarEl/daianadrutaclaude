@@ -1,8 +1,11 @@
 import { defineConfig } from 'astro/config';
-import node from '@astrojs/node';
+
+// On GitHub Pages the website lives in a folder named after the repository.
+// Remove "base" and change "site" when it gets its own domain.
+const online = process.env.GITHUB_ACTIONS === 'true';
 
 export default defineConfig({
-  output: 'server', // pages are made at each visit, so saved changes show at once
-  adapter: node({ mode: 'standalone' }),
+  site: 'https://alinchiarel.github.io',
+  base: online ? '/daianadrutaclaude' : '/',
   devToolbar: { enabled: false },
 });

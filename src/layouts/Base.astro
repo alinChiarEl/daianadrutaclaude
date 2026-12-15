@@ -3,7 +3,7 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/source-serif-4';
 import '../styles/global.css';
 import WhatsApp from '../components/WhatsApp.astro';
-import { getSite, use } from '../site.js';
+import { asset, getSite, use } from '../site.js';
 // path: this page's address without the language, e.g. "services"
 const { lang, path = '', title, desc } = Astro.props;
 const { t, url, openDays } = use(lang);
@@ -26,7 +26,7 @@ const section = path.split('/')[0];
     <title>{title} | {site.doctor}</title>
     <meta name="description" content={desc} />
     <meta name="theme-color" content="#0d141b" />
-    <link rel="icon" href="/favicon.svg" />
+    <link rel="icon" href={asset('favicon.svg')} />
   </head>
   <body>
     <a class="skip" href="#main">{t('Skip to content', 'Aller au contenu')}</a>

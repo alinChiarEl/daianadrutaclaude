@@ -1,14 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
-import { use } from '../site.js';
-const lang = Astro.originPathname.startsWith('/fr/') ? 'fr' : 'en';
-const { t } = use(lang);
-const title = t('Page not found', 'Page introuvable');
-const lede = t('This page does not exist or has moved. Use the menu above to find what you need.', 'Cette page n’existe pas ou a été déplacée. Utilisez le menu ci-dessus pour trouver ce que vous cherchez.');
-Astro.response.status = 404;
+// One page for both languages: the host cannot tell which one the visitor was reading.
+const lede = 'This page does not exist or has moved. / Cette page n’existe pas ou a été déplacée.';
 ---
-<Base lang={lang} path="" title={title} desc={lede}>
-  <PageHead lang={lang} title={title} lede={lede} />
+<Base lang="en" title="Page not found" desc={lede}>
+  <PageHead lang="en" title="Page not found" lede={lede} />
   <div class="block"></div>
 </Base>

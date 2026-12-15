@@ -1,5 +1,6 @@
 ---
-// The admin: Sveltia CMS, behind our own login (see src/middleware.js).
+import { asset } from '../../site.js';
+// The admin: Sveltia CMS. Online, it asks for a GitHub access token.
 // Its forms are described in src/admin-config.js.
 ---
 <!doctype html>
@@ -9,7 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <title>Admin | Dr. Daiana Druta</title>
-    <link rel="icon" href="/favicon.svg" />
+    <link rel="icon" href={asset('favicon.svg')} />
   </head>
   <body>
     <script>

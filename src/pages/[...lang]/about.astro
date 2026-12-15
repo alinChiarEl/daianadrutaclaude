@@ -1,7 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro';
 import WhatsApp from '../../components/WhatsApp.astro';
-import { getSite, use } from '../../site.js';
+import { asset, getSite, langPaths, use } from '../../site.js';
+export const getStaticPaths = langPaths;
 const lang = Astro.params.lang ?? 'en';
 const { t, url, openDays } = use(lang);
 const site = getSite();
@@ -22,6 +23,6 @@ const title = t('About me', 'À propos');
       </dl>
       <WhatsApp lang={lang} label={t('Book on WhatsApp', 'Rendez-vous par WhatsApp')} />
     </div>
-    <div class="portrait"><img src="/img/about.jpg" width="401" height="765" alt={t('Doctor in a white coat with a mask and stethoscope', 'Médecin en blouse blanche avec masque et stéthoscope')} /></div>
+    <div class="portrait"><img src={asset('img/about.jpg')} width="401" height="765" alt={t('Doctor in a white coat with a mask and stethoscope', 'Médecin en blouse blanche avec masque et stéthoscope')} /></div>
   </section>
 </Base>

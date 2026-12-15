@@ -18,7 +18,7 @@ const serviceList = (name, label) => ({
 export default {
   load_config_file: false,
   // Used when signing in with GitHub; not needed while working locally.
-  backend: { name: 'github', repo: 'alinChiarEl/daianadrutaclaude', branch: 'main' },
+  backend: { name: 'github', repo: 'alinChiarEl/daianadrutaclaude', branch: 'main', auth_methods: ['token'] },
   media_folder: 'public/uploads',
   public_folder: '/uploads',
   slug: { encoding: 'ascii', clean_accents: true },

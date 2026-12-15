@@ -4,7 +4,8 @@ import WhatsApp from '../../components/WhatsApp.astro';
 import Week from '../../components/Week.astro';
 import Icon from '../../components/Icon.astro';
 import ArticleList from '../../components/ArticleList.astro';
-import { use } from '../../site.js';
+import { langPaths, use } from '../../site.js';
+export const getStaticPaths = langPaths;
 const lang = Astro.params.lang ?? 'en';
 const { t, url } = use(lang);
 const needs = [

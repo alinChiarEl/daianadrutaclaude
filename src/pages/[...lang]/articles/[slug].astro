@@ -1,11 +1,12 @@
 ---
 import { marked } from 'marked';
 import Base from '../../../layouts/Base.astro';
-import { use } from '../../../site.js';
+import { langPaths, use } from '../../../site.js';
 import { getArticles } from '../../../lib/store.js';
+export const getStaticPaths = () => langPaths().flatMap(({ params }) =>
+  getArticles().map((article) => ({ params: { ...params, slug: article.slug }, props: { article } })));
 const lang = Astro.params.lang ?? 'en';
-const article = getArticles().find((a) => a.slug === Astro.params.slug);
-if (!article) return Astro.rewrite('/404');
+const { article } = Astro.props;
 const { t, f, url } = use(lang);
 ---
 <Base lang={lang} path={`articles/${article.slug}`} title={f(article, 'title')} desc={f(article, 'summary')}>

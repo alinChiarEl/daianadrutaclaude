@@ -16,6 +16,12 @@ export function getSite() {
   };
 }
 
+/** Address of a file in the public folder. */
+export const asset = (path) => import.meta.env.BASE_URL.replace(/\/?$/, '/') + path;
+
+/** Makes each page in English (/services) and French (/fr/services). */
+export const langPaths = () => [{ params: { lang: undefined } }, { params: { lang: 'fr' } }];
+
 const days = {
   en: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
   fr: ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'],
@@ -28,7 +34,7 @@ export function use(lang) {
   const t = (en, fr) => nbsp(lang === 'fr' ? fr : en);
   /** f(entry, 'title') reads title_en or title_fr from a content file */
   const f = (entry, key) => nbsp(entry[`${key}_${lang}`] ?? '');
-  const url = (path = '', to = lang) => (to === 'fr' ? '/fr/' : '/') + path;
+  const url = (path = '', to = lang) => asset((to === 'fr' ? 'fr/' : '') + (path && path + '/'));
   const off = days[lang][getSite().closedDay - 1];
   const openDays = t(`Every day except ${off}`, `Tous les jours sauf le ${off.toLowerCase()}`);
   return { t, f, url, days: days[lang], openDays };
