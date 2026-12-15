@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { use } from '../../site.js';
+const lang = Astro.params.lang ?? 'en';
+const { t } = use(lang);
+const title = t('Reviews', 'Avis');
+const lede = t('What patients say about their care.', 'Ce que les patientes disent de leur suivi.');
+---
+<Base lang={lang} path="reviews" title={title} desc={lede}>
+  <PageHead lang={lang} title={title} lede={lede} image="img-reviews" />
+  <section class="wrap block">
+    <p class="intro">{t('There are no reviews here yet.', 'Il n’y a pas encore d’avis ici.')}</p>
+  </section>
+</Base>

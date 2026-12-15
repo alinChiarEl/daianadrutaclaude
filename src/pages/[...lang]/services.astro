@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Icon from '../../components/Icon.astro';
+import { getArticles, getPage } from '../../lib/store.js';
+import { use } from '../../site.js';
+const lang = Astro.params.lang ?? 'en';
+const { t, f, url } = use(lang);
+const lede = t('OB-GYN consultations, infertility assessment and treatment, in vitro fertilization, pregnancy monitoring, hysteroscopy and hysterosalpingography.', 'Consultations de gynécologie-obstétrique, bilan et traitement de l’infertilité, fécondation in vitro, suivi de grossesse, hystéroscopie et hystérosalpingographie.');
+const services = getPage('services');
+const articles = getArticles();
+const titles = {
+  fertility: t('Fertility & IVF', 'Fertilité et FIV'),
+  procedures: t('Procedures', 'Interventions'),
+  pregnancy: t('Pregnancy', 'Grossesse'),
+  gynecology: t('Gynecology', 'Gynécologie'),
+};
+const icons = { fertility: 'sprout', procedures: 'clipboard', pregnancy: 'heart', gynecology: 'steth' };
+const cards = Object.keys(titles).filter((id) => services[id]?.length);
+const exists = (slug) => articles.some((a) => a.slug === slug);
+---
+<Base lang={lang} path="services" title="Services" desc={lede}>
+  <PageHead lang={lang} title="Services" lede={lede} image="img-services" />
+  <section class="wrap block">
+    <p class="intro" set:html={t('This list covers what can be done at the practice and in the clinics I work with. To book, see <a href="#contact">contact</a>. Where an article explains the subject, the service links straight to it.', 'Cette liste couvre ce qui peut être fait au cabinet et dans les cliniques avec lesquelles je travaille. Pour prendre rendez-vous, voir <a href="#contact">contact</a>. Quand un article explique le sujet, le service y mène directement.')} />
+    <p class="updated">{t('Updated: ', 'Mis à jour : ')}{f(services, 'updated')}</p>
+    <div class="cards">
+      {cards.map((id) => (
+        <div class="card" id={id}>
+          <h2><span class="ic"><Icon name={icons[id]} /></span>{titles[id]}</h2>
+          <ul>
+            {services[id].map((s) => (
+              <li>
+                {exists(s.article) ? <a href={url(`articles/${s.article}`)}>{f(s, 'name')}</a> : <span>{f(s, 'name')}</span>}
+                {s.tag && <small>{titles[s.tag]}</small>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+</Base>

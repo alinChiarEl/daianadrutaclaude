@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import WhatsApp from '../../components/WhatsApp.astro';
+import Week from '../../components/Week.astro';
+import { getPage } from '../../lib/store.js';
+import { use } from '../../site.js';
+const lang = Astro.params.lang ?? 'en';
+const { t, f } = use(lang);
+const lede = t('Schedule, booking, languages and first visits.', 'Horaires, rendez-vous, langues et première visite.');
+const faq = getPage('faq');
+---
+<Base lang={lang} path="faq" title="FAQ" desc={lede}>
+  <PageHead lang={lang} title={t('Frequently asked questions', 'Questions fréquentes')} lede={lede} image="img-faq" />
+  <section class="wrap block">
+    <div class="faq">
+      {faq.items.map((item, i) => (
+        <details open={i === 0}>
+          <summary>{f(item, 'q')}</summary>
+          <div>
+            <p>{f(item, 'a')}</p>
+            {item.extra === 'schedule' && <Week lang={lang} />}
+            {item.extra === 'whatsapp' && <WhatsApp lang={lang} label={t('Write a message', 'Écrire un message')} />}
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,12 @@
+---
+import { use } from '../site.js';
+const { lang, title, lede, image = 'plain' } = Astro.props;
+const { t, url } = use(lang);
+---
+<section class={`head ${image}`}>
+  <div class="wrap">
+    <a class="crumb" href={url()}>{t('Home', 'Accueil')}</a>
+    <h1>{title}</h1>
+    <p>{lede}</p>
+  </div>
+</section>

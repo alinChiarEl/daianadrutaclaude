@@ -1,0 +1,29 @@
+{
+  "updated_en": "December 2026",
+  "updated_fr": "décembre 2026",
+  "fertility": [
+    { "name_en": "Fertility consultation", "name_fr": "Consultation de fertilité", "article": "when-to-seek-fertility-advice" },
+    { "name_en": "Preconception consultation and hormonal balance", "name_fr": "Consultation préconceptionnelle et équilibre hormonal", "article": "preparing-for-pregnancy" },
+    { "name_en": "Infertility assessment and treatment", "name_fr": "Bilan et traitement de l’infertilité", "article": "when-to-seek-fertility-advice" },
+    { "name_en": "Intrauterine insemination", "name_fr": "Insémination intra-utérine" },
+    { "name_en": "In vitro fertilization: egg retrieval and embryo transfer", "name_fr": "Fécondation in vitro : ponction ovarienne et transfert d’embryon" },
+    { "name_en": "Social freezing (egg freezing)", "name_fr": "Autoconservation des ovocytes" }
+  ],
+  "procedures": [
+    { "name_en": "Hysteroscopy: polyp and fibroid removal", "name_fr": "Hystéroscopie : polypectomie et myomectomie", "tag": "fertility" },
+    { "name_en": "SonoVue sonohysterography and hysterosalpingography", "name_fr": "Hystérosonographie avec SonoVue et hystérosalpingographie", "tag": "fertility" },
+    { "name_en": "Endometrial biopsy", "name_fr": "Biopsie de l’endomètre", "tag": "gynecology" },
+    { "name_en": "Transvaginal ovarian cyst aspiration", "name_fr": "Ponction transvaginale de kyste ovarien", "tag": "gynecology" },
+    { "name_en": "Alcohol sclerotherapy of endometriotic cysts", "name_fr": "Alcoolisation de kyste endométriosique", "tag": "gynecology" }
+  ],
+  "pregnancy": [
+    { "name_en": "First pregnancy consultation", "name_fr": "Première consultation de grossesse", "article": "pregnancy-care-in-france" },
+    { "name_en": "Pregnancy monitoring", "name_fr": "Suivi de grossesse", "article": "pregnancy-care-in-france" },
+    { "name_en": "Postnatal consultation", "name_fr": "Consultation postnatale" }
+  ],
+  "gynecology": [
+    { "name_en": "Gynecology consultation", "name_fr": "Consultation de gynécologie" },
+    { "name_en": "Cervical screening", "name_fr": "Dépistage du cancer du col de l’utérus" },
+    { "name_en": "Contraception", "name_fr": "Contraception" }
+  ]
+}

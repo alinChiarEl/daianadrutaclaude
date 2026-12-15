@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import WhatsApp from '../../components/WhatsApp.astro';
+import Week from '../../components/Week.astro';
+import Icon from '../../components/Icon.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import { use } from '../../site.js';
+const lang = Astro.params.lang ?? 'en';
+const { t, url } = use(lang);
+const needs = [
+  ['fertility', 'sprout', t('I would like to become pregnant', 'Je souhaite une grossesse'), t('Preconception advice, fertility assessment and treatment.', 'Conseil préconceptionnel, bilan et traitement de la fertilité.')],
+  ['pregnancy', 'heart', t('I am pregnant', 'Je suis enceinte'), t('Follow-up from the first consultation to the weeks after birth.', 'Un suivi de la première consultation aux semaines après la naissance.')],
+  ['gynecology', 'steth', t('I need a gynecologist', 'Je cherche un suivi gynécologique'), t('Check-ups, contraception and procedures.', 'Contrôles, contraception et interventions.')],
+];
+---
+<Base lang={lang} title={t('OB-GYN in Perpignan', 'Gynécologie-obstétrique à Perpignan')} desc={t('Pregnancy, fertility and gynecology care in Perpignan, in English, French and Romanian. Book on WhatsApp.', 'Grossesse, fertilité et gynécologie à Perpignan, en français, anglais et roumain. Rendez-vous par WhatsApp.')}>
+  <section class="hero">
+    <div class="wrap split">
+      <div>
+        <h1>{t('Care for your pregnancy, and for the months before it', 'À vos côtés pendant la grossesse, et dès le projet d’enfant')}</h1>
+        <p class="lede">{t('I am Dr. Daiana Druta, an OB-GYN in Perpignan with more than 20 years of hospital experience. Consultations in English, French or Romanian.', 'Dr Daiana Druta, gynécologie-obstétrique à Perpignan, plus de 20 ans d’expérience hospitalière. Consultations en français, anglais ou roumain.')}</p>
+        <WhatsApp lang={lang} label={t('Book on WhatsApp', 'Rendez-vous par WhatsApp')} />
+      </div>
+      <div class="card">
+        <h2>{t('When you can come', 'Quand venir')}</h2>
+        <Week lang={lang} />
+      </div>
+    </div>
+  </section>
+  <section class="wrap block">
+    <h2>{t('What brings you here?', 'Quel est votre besoin ?')}</h2>
+    <div class="paths">
+      {needs.map(([id, icon, title, text]) => (
+        <a href={`${url('services')}#${id}`}><Icon name={icon} /><h3>{title}</h3><p>{text}</p></a>
+      ))}
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap split">
+      <h2>{t('Two decades in a hospital, now in Perpignan', 'Deux décennies à l’hôpital, aujourd’hui à Perpignan')}</h2>
+      <div>
+        <p>{t('I spent more than 20 years in a hospital in Bucharest, delivering babies and operating. That experience now guides every consultation, including the simple ones.', 'J’ai passé plus de 20 ans dans un hôpital de Bucarest, entre accouchements et chirurgie. Cette expérience guide aujourd’hui chaque consultation, même la plus simple.')}</p>
+        <p><a href={url('about')}>{t('More about me', 'En savoir plus')}</a></p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block">
+    <h2>{t('Good to read before you come', 'À lire avant de venir')}</h2>
+    <ArticleList lang={lang} />
+  </section>
+</Base>

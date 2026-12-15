@@ -1,0 +1,13 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/PageHead.astro';
+import ArticleList from '../../../components/ArticleList.astro';
+import { use } from '../../../site.js';
+const lang = Astro.params.lang ?? 'en';
+const { t } = use(lang);
+const lede = t('Clear answers on fertility, pregnancy and care in France.', 'Des réponses claires sur la fertilité, la grossesse et le suivi en France.');
+---
+<Base lang={lang} path="articles" title="Articles" desc={lede}>
+  <PageHead lang={lang} title="Articles" lede={lede} />
+  <section class="wrap block"><ArticleList lang={lang} /></section>
+</Base>

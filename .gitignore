@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+
+# the admin username and scrambled password: never share
+private/
+
+# working notes and original pictures (the site uses the copies in public/img)
+/PROMPT.md
+/images/
+/pages/

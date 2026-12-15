@@ -1,0 +1,25 @@
+---
+import { getSite, use } from '../site.js';
+const { lang } = Astro.props;
+const { t, days } = use(lang);
+const site = getSite();
+---
+<ul class="week" data-today={t('today', 'aujourd’hui')}>
+  {days.map((day, i) => (
+    <li class:list={{ closed: i + 1 === site.closedDay }}>
+      <span>{day}</span><span>{i + 1 === site.closedDay ? t('Closed', 'Fermé') : site.hours}</span>
+    </li>
+  ))}
+</ul>
+<script>
+  // Highlight today, using the date in France.
+  const short = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'Europe/Paris' }).format(new Date());
+  const i = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(short);
+  document.querySelectorAll<HTMLElement>('.week').forEach((w) => {
+    const li = w.children[i];
+    li.classList.add('today');
+    const em = document.createElement('em');
+    em.textContent = w.dataset.today!;
+    li.firstElementChild!.append(' ', em);
+  });
+</script>

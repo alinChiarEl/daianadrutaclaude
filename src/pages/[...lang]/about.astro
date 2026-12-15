@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import WhatsApp from '../../components/WhatsApp.astro';
+import { getSite, use } from '../../site.js';
+const lang = Astro.params.lang ?? 'en';
+const { t, url, openDays } = use(lang);
+const site = getSite();
+const title = t('About me', 'À propos');
+---
+<Base lang={lang} path="about" title={title} desc={t('Dr. Daiana Druta, OB-GYN in Perpignan, with more than 20 years of hospital experience in Bucharest.', 'Dr Daiana Druta, gynécologie-obstétrique à Perpignan, plus de 20 ans d’expérience hospitalière à Bucarest.')}>
+  <section class="wrap split about">
+    <div>
+      <a class="crumb" href={url()}>{t('Home', 'Accueil')}</a>
+      <h1>{title}</h1>
+      <p class="lede">{t('I am Dr. Daiana Druta. I practice obstetrics and gynecology in Perpignan, where I also live.', 'Je suis le Dr Daiana Druta. J’exerce la gynécologie-obstétrique à Perpignan, où je vis également.')}</p>
+      <p>{t('Before that, I worked for more than 20 years in a hospital in Bucharest, Romania, where I delivered babies and performed surgery.', 'Auparavant, j’ai travaillé plus de 20 ans dans un hôpital de Bucarest, en Roumanie, où j’ai pratiqué des accouchements et des interventions chirurgicales.')}</p>
+      <p>{t('I see women who are pregnant or hoping to be. Some are from the region, others have moved to France and are discovering a new health system in a new language.', 'Je reçois des femmes enceintes ou qui souhaitent l’être. Certaines sont de la région, d’autres se sont installées en France et découvrent un nouveau système de santé dans une nouvelle langue.')}</p>
+      <dl>
+        <div><dt>{t('Experience', 'Expérience')}</dt><dd>{t('20+ years in hospital, Bucharest', 'Plus de 20 ans à l’hôpital, Bucarest')}</dd></div>
+        <div><dt>{t('Languages', 'Langues')}</dt><dd>{t('Romanian (native), French, English', 'Roumain (langue maternelle), français, anglais')}</dd></div>
+        <div><dt>{t('Schedule', 'Horaires')}</dt><dd>{openDays}, {site.hours}</dd></div>
+      </dl>
+      <WhatsApp lang={lang} label={t('Book on WhatsApp', 'Rendez-vous par WhatsApp')} />
+    </div>
+    <div class="portrait"><img src="/img/about.jpg" width="401" height="765" alt={t('Doctor in a white coat with a mask and stethoscope', 'Médecin en blouse blanche avec masque et stéthoscope')} /></div>
+  </section>
+</Base>

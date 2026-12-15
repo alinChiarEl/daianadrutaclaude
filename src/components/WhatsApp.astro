@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+import { getSite, use } from '../site.js';
+const { lang, label, small } = Astro.props;
+const { t } = use(lang);
+const site = getSite();
+const text = t('Hello Dr. Druta, I would like to book an appointment.', 'Bonjour Dr Druta, je souhaite prendre rendez-vous.');
+---
+<a class:list={['btn', { small }]} href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`} target="_blank" rel="noopener"><Icon name="wa" /><span>{label}</span></a>

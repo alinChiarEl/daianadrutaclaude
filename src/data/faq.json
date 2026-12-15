@@ -1,0 +1,40 @@
+{
+  "items": [
+    {
+      "q_en": "What is your schedule?", "q_fr": "Quels sont vos horaires ?",
+      "a_en": "I see patients six days a week. Only Thursday is off.",
+      "a_fr": "Je consulte six jours par semaine. Seul le jeudi est fermé.",
+      "extra": "schedule"
+    },
+    {
+      "q_en": "How do I book an appointment?", "q_fr": "Comment prendre rendez-vous ?",
+      "a_en": "Send me a message on WhatsApp with the days and times that suit you. Your appointment is confirmed once you receive a reply.",
+      "a_fr": "Envoyez-moi un message WhatsApp avec les jours et heures qui vous conviennent. Le rendez-vous est confirmé dès que vous recevez une réponse.",
+      "extra": "whatsapp"
+    },
+    {
+      "q_en": "Which languages do you speak?", "q_fr": "Quelles langues parlez-vous ?",
+      "a_en": "English, French and Romanian, which is my native language.",
+      "a_fr": "Français, anglais et roumain, ma langue maternelle.",
+      "extra": "none"
+    },
+    {
+      "q_en": "Do I need to be pregnant already to see you?", "q_fr": "Faut-il déjà être enceinte pour consulter ?",
+      "a_en": "No. A consultation before pregnancy is useful whether you are just starting to think about it or have been trying for some time.",
+      "a_fr": "Non. Une consultation avant la grossesse est utile, que vous commenciez à y penser ou que vous essayiez depuis un moment.",
+      "extra": "none"
+    },
+    {
+      "q_en": "What should I bring to the first appointment?", "q_fr": "Que faut-il apporter au premier rendez-vous ?",
+      "a_en": "Bring recent test results and ultrasound reports, a list of your medicines, and your carte Vitale or insurance documents if you have them.",
+      "a_fr": "Apportez vos analyses et comptes rendus d’échographie récents, la liste de vos médicaments, ainsi que votre carte Vitale et votre carte de mutuelle si vous en avez.",
+      "extra": "none"
+    },
+    {
+      "q_en": "What if it is an emergency?", "q_fr": "Que faire en cas d’urgence ?",
+      "a_en": "Do not use WhatsApp. For heavy bleeding, severe pain or reduced baby movements, call 15 or 112, or go straight to a maternity emergency department.",
+      "a_fr": "N’utilisez pas WhatsApp. En cas de saignements abondants, de douleur intense ou de diminution des mouvements du bébé, appelez le 15 ou le 112, ou allez directement aux urgences maternité.",
+      "extra": "none"
+    }
+  ]
+}

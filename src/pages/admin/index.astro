@@ -1,0 +1,21 @@
+---
+// The admin: Sveltia CMS, behind our own login (see src/middleware.js).
+// Its forms are described in src/admin-config.js.
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Admin | Dr. Daiana Druta</title>
+    <link rel="icon" href="/favicon.svg" />
+  </head>
+  <body>
+    <script>
+      import CMS from '@sveltia/cms';
+      import config from '../../admin-config.js';
+      CMS.init({ config });
+    </script>
+  </body>
+</html>
