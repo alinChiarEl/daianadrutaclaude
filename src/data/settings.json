@@ -3,6 +3,6 @@
   "open": "09:30",
   "close": "17:30",
   "closed_day": "4",
-  "address": "00 rue Exemple, 66000 Perpignan",
-  "address_is_placeholder": true
+  "address": "4 Rue Emmanuel Brousse, Perpignan",
+  "address_is_placeholder": false
 }
