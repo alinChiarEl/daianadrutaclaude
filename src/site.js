@@ -19,6 +19,9 @@ export function getSite() {
 /** Address of a file in the public folder. */
 export const asset = (path) => import.meta.env.BASE_URL.replace(/\/?$/, '/') + path;
 
+/** Address of a picture uploaded in the admin, saved as "/uploads/name.webp". */
+export const upload = (path) => asset(path.replace(/^\//, ''));
+
 /** Makes each page in English (/services) and French (/fr/services). */
 export const langPaths = () => [{ params: { lang: undefined } }, { params: { lang: 'fr' } }];
 

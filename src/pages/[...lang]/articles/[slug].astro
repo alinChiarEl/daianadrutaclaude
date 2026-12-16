@@ -1,7 +1,7 @@
 ---
 import { marked } from 'marked';
 import Base from '../../../layouts/Base.astro';
-import { langPaths, use } from '../../../site.js';
+import { langPaths, upload, use } from '../../../site.js';
 import { getArticles } from '../../../lib/store.js';
 export const getStaticPaths = () => langPaths().flatMap(({ params }) =>
   getArticles().map((article) => ({ params: { ...params, slug: article.slug }, props: { article } })));
@@ -14,6 +14,7 @@ const { t, f, url } = use(lang);
     <a class="crumb" href={url('articles')}>Articles</a>
     <h1>{f(article, 'title')}</h1>
     {article.draft && <p class="flag">{t('Draft, awaiting medical review', 'Brouillon, en attente de relecture médicale')}</p>}
+    {article.cover && <img class="cover" src={upload(article.cover)} alt="" />}
     <Fragment set:html={marked.parse(f(article, 'body'))} />
     <p class="updated">{t('This article gives general information and does not replace a consultation.', 'Cet article donne une information générale et ne remplace pas une consultation.')}</p>
   </article>

@@ -1,12 +1,12 @@
 ---
-import { use } from '../site.js';
+import { upload, use } from '../site.js';
 import { getArticles } from '../lib/store.js';
 const { lang } = Astro.props;
 const { f, url } = use(lang);
 const articles = getArticles();
 ---
-<ul class="articles">
+<ul class:list={['articles', { covers: articles.some((a) => a.cover) }]}>
   {articles.map((a) => (
-    <li><a href={url(`articles/${a.slug}`)}><h3>{f(a, 'title')}</h3><p>{f(a, 'summary')}</p></a></li>
+    <li><a href={url(`articles/${a.slug}`)}><h3>{f(a, 'title')}</h3><p>{f(a, 'summary')}</p>{a.cover && <img src={upload(a.cover)} alt="" loading="lazy" />}</a></li>
   ))}
 </ul>

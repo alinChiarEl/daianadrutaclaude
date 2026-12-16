@@ -21,6 +21,8 @@ export default {
   backend: { name: 'github', repo: 'alinChiarEl/daianadrutaclaude', branch: 'main', auth_methods: ['token'] },
   media_folder: 'public/uploads',
   public_folder: '/uploads',
+  // Uploaded pictures are made smaller and saved as WebP.
+  media_libraries: { default: { config: { slugify_filename: true, transformations: { raster_image: { format: 'webp', quality: 82, width: 1600, height: 1600 } } } } },
   slug: { encoding: 'ascii', clean_accents: true },
   editor: { preview: false },
   collections: [
@@ -30,6 +32,7 @@ export default {
       identifier_field: 'title_en', slug: '{{title_en}}', summary: '{{title_en}}',
       fields: [
         ...both('title', 'Title'),
+        { name: 'cover', label: 'Cover picture', widget: 'image', required: false, accept: 'image/jpeg,image/png,image/webp', hint: 'Optional. Used for both languages. A wide picture works best.' },
         { name: 'order', label: 'Position in the list', widget: 'number', value_type: 'int', min: 1, default: 10, hint: '1 comes first.' },
         { name: 'draft', label: 'Show the "awaiting medical review" label', widget: 'boolean', default: true, required: false },
         ...both('summary', 'Short summary', { widget: 'text' }),
